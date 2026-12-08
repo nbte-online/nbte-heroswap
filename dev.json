@@ -1,0 +1,5 @@
+{
+    "review": [
+        ["python3", "tools/screen_review.py", "--check", "../../docs/img/heroswap-screen-1.3.2.png"]
+    ]
+}

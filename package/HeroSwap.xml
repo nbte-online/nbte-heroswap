@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- HeroSwap: "Hero Image" in Vehicle Info. Ids shared with src/heroswap_app.cpp.
+     Two sources, two buttons: "Install from website" is visible only while a website picture waits (property 3
+     = visible, set by the app after `heroswap status`); "Install from USB" opens the list of the stick's pictures,
+     the picked row is installed for its chassis only.
+     Both go through the "Now / New" preview (hmiState 130): the row / website button is a combinedAction = raAction
+     (the app runs `heroswap preview`) + hmiAction to 130; the app shows before.png / after.png in the image models
+     and "Install this picture" (raAction 26) writes it. -->
+<pluginApps>
+  <pluginApp applicationType="Custom" applicationWeight="210" entryButtonFocusID="32763" insertStateID="3" text="Hero Image">
+    <entryButton id="1" action="9" />
+    <actions>
+      <hmiAction id="9" target="100" />
+      <raAction id="21" />
+      <raAction id="22" />
+      <raAction id="23" />
+      <raAction id="24" />
+      <raAction id="25" />
+      <hmiAction id="11" target="110" />
+      <hmiAction id="12" target="120" />
+      <hmiAction id="13" target="115" />
+      <hmiAction id="14" target="140" />
+      <raAction id="26" />
+      <combinedAction id="27">
+        <actions>
+          <raAction id="28" />
+          <hmiAction id="29" target="130" />
+        </actions>
+      </combinedAction>
+      <combinedAction id="30">
+        <actions>
+          <raAction id="31" />
+          <hmiAction id="32" target="130" />
+        </actions>
+      </combinedAction>
+    </actions>
+    <models>
+      <raDataModel id="41" />
+      <raDataModel id="42" />
+      <raDataModel id="43" />
+      <raDataModel id="44" />
+      <raDataModel id="45" />
+      <raDataModel id="46" />
+      <raDataModel id="48" />
+      <raDataModel id="50" />
+      <raListModel id="49" />
+      <raDataModel id="51" />
+      <raImageModel id="52" />
+      <raDataModel id="53" />
+      <raImageModel id="54" />
+      <raDataModel id="55" />
+      <raDataModel id="56" />
+    </models>
+    <events>
+      <!-- shows the main screen: fired when the Apps list opens this app (sdk nbte_apps.hpp) -->
+      <focusEvent id="60" target="100" />
+    </events>
+    <hmiStates>
+      <hmiState id="100" text="Hero Image">
+        <components>
+          <label id="141" model="41" text="Checking..."><properties><property id="2" value="false"/></properties></label>
+          <button id="105" action="30" text="Install from website"><properties><property id="3" value="false"/></properties></button>
+          <button id="101" action="12" text="Install from USB" />
+          <button id="102" action="22" text="Restore stock picture" />
+          <button id="106" action="14" text="Status" />
+          <button id="103" action="23" text="Refresh status" />
+          <button id="104" action="11" text="How to" />
+          <label id="146" model="46" text="HeroSwap"><properties><property id="2" value="false"/></properties></label>
+        </components>
+      </hmiState>
+      <hmiState id="140" parentId="100" text="Status">
+        <components>
+          <label id="142" model="42" text=" "><properties><property id="2" value="false"/></properties></label>
+          <label id="143" model="43" text=" "><properties><property id="2" value="false"/></properties></label>
+          <label id="144" model="44" text=" "><properties><property id="2" value="false"/></properties></label>
+          <label id="145" model="45" text=" "><properties><property id="2" value="false"/></properties></label>
+        </components>
+      </hmiState>
+      <hmiState id="110" parentId="100" text="How to">
+        <components>
+          <label id="151" text="1. USB stick: create folder NBTHero" />
+          <label id="152" text="2. Copy hero_F36.png (your chassis)" />
+          <label id="153" text="   or hero_ALL.png for every chassis" />
+          <label id="154" text="3. PNG 378 x 243 px, transparent" />
+          <label id="155" text="4. Install from USB, pick the picture" />
+          <!-- a screen shows six rows and labels alone do not scroll, so the guide has two pages -->
+          <button id="169" action="13" text="More" />
+        </components>
+      </hmiState>
+      <hmiState id="115" parentId="110" text="How to">
+        <components>
+          <label id="156" text="5. Reboot: hold volume knob ~30 s" />
+          <label id="159" text="Website: the button appears" />
+          <label id="160" text="when nbte.online sent a picture" />
+          <label id="157" text="Stock picture is saved on the HU" />
+          <label id="158" text="and in NBTHero/backup on USB" />
+        </components>
+      </hmiState>
+      <hmiState id="120" parentId="100" text="Install from USB">
+        <components>
+          <label id="161" model="48" text="Reading USB stick..."><properties><property id="2" value="false"/></properties></label>
+          <label id="163" model="50" text=" "><properties><property id="2" value="false"/></properties></label>
+          <list id="162" model="49" action="27" />
+        </components>
+      </hmiState>
+      <hmiState id="130" parentId="100" text="Now / New">
+        <components>
+          <label id="171" model="51" text="Now"><properties><property id="2" value="false"/></properties></label>
+          <label id="173" model="53" text="New"><properties><property id="2" value="false"/></properties></label>
+          <label id="175" model="55" text="Loading..."><properties><property id="2" value="false"/></properties></label>
+          <label id="177" model="56" text=" "><properties><property id="2" value="false"/></properties></label>
+          <image id="172" model="52"><properties><property id="9" value="300"/><property id="10" value="193"/><property id="20" value="600"/><property id="21" value="150"/></properties></image>
+          <image id="174" model="54"><properties><property id="9" value="300"/><property id="10" value="193"/><property id="20" value="900"/><property id="21" value="150"/></properties></image>
+          <label id="178" text="Now"><properties><property id="2" value="false"/><property id="20" value="700"/><property id="21" value="95"/></properties></label>
+          <label id="179" text="New"><properties><property id="2" value="false"/><property id="20" value="1000"/><property id="21" value="95"/></properties></label>
+          <button id="176" action="26" text="Install this picture"><properties><property id="1" value="false"/></properties></button>
+        </components>
+      </hmiState>
+    </hmiStates>
+  </pluginApp>
+</pluginApps>
