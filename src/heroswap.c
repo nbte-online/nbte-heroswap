@@ -39,7 +39,7 @@
  */
 #include "qnxmini.h"
 
-#define HS_VERSION   "1.3.2"
+#define HS_VERSION   "1.3.3"
 #define HERO_W       378
 #define HERO_H       243
 #define MAX_PNG      (4 * 1024 * 1024)
