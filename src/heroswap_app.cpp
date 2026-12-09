@@ -31,7 +31,7 @@
 #include "bmw_pluginapp.hpp"
 #include "nbte_apps.hpp"
 
-#define HS_APP_VERSION "1.3.2"
+#define HS_APP_VERSION "1.3.3"
 
 namespace {
 
